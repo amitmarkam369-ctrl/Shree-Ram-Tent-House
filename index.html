@@ -117,9 +117,8 @@ function shareWhatsApp(i){
   let b=bookings[i],n=b.name||b.custName||'',p=(b.phone||b.mobile||'').replace(/\D/g,''),it=b.items||b.detail||'-',t=Number(b.total)||0,a=Number(b.advance)||0,d=Math.max(0,t-a);
   if(p.length===10)p='91'+p;
   let msg=`*🎪 Shree Ram Tent House - Bill*\n\n*Customer:* ${n}\n*Tarikh:* ${b.date||'-'}\n*Samaan:* ${it}\n\n*Kul Bill:* ₹${t}\n*Advance:* ₹${a}\n*Baaki (Due):* ₹${d}\n\nDhanyawad! 🙏`;
-    window.open(p?`https://wa.me{p}?text=${encodeURIComponent(msg)}`:`https://wa.me{encodeURIComponent(msg)}`,'_blank');
+      window.open((p ? 'https://wa.me' + p + '?text=' : 'https://wa.me') + encodeURIComponent(msg), '_blank');
   
-}
 function printPDF(i){
   let b=bookings[i],n=b.name||b.custName||'',p=b.phone||b.mobile||'-',it=b.items||b.detail||'-',t=Number(b.total)||0,a=Number(b.advance)||0,d=Math.max(0,t-a);
   document.getElementById('printArea').innerHTML=`<div class="inv-box"><h2 style="text-align:center;margin:0">🎪 Shree Ram Tent House</h2><p style="text-align:center;margin:4px 0 15px">Booking Bill & Receipt</p><p><b>Customer:</b> ${n} | <b>Mobile:</b> ${p}</p><p><b>Tarikh:</b> ${b.date||'-'}</p><table class="inv-table"><tr><th>Samaan ki Detail</th></tr><tr><td>${it.replace(/\n/g,'<br>')}</td></tr></table><table class="inv-table"><tr><th>Kul Bill</th><td>₹${t}</td></tr><tr><th>Advance Jama</th><td>₹${a}</td></tr><tr><th>Baaki Lena (Due)</th><td><b>₹${d}</b></td></tr></table><p style="text-align:right;margin-top:30px">Signature (Shree Ram Tent House)</p></div>`;
