@@ -6,7 +6,90 @@
   <title>Shree Ram Tent House - Booking & Hisab</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f4f6f8; color: #222; padding-bottom: 70px; }
+    body { margin: 0; background:     const name = b.name || b.custName || '';
+    const phoneRaw = b.phone || b.mobile || '';
+    const items = b.items || b.detail || '-';
+    const total = Number(b.total) || 0;
+    const advance = Number(b.advance) || 0;
+    const due = Math.max(0, total - advance);
+
+    const msg = `*🎪 Shree Ram Tent House - Bill*\n\n*Customer:* ${name}\n*Tarikh:* ${b.date || '-'}\n*Samaan:* ${items}\n\n*Kul Bill:* ₹${total}\n*Advance Jama:* ₹${advance}\n*Baaki Lena (Due):* ₹${due}\n\nDhanyawad! 🙏`;
+    let phone = phoneRaw.replace(/\D/g, '');
+    if (phone.length === 10) phone = '91' + phone;
+    const url = phone ? `https://wa.me{phone}?text=${encodeURIComponent(msg)}` : `https://wa.me{encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  function printPDF(index) {
+    const b = bookings[index];
+    const name = b.name || b.custName || '';
+    const phone = b.phone || b.mobile || '-';
+    const items = b.items || b.detail || '-';
+    const total = Number(b.total) || 0;
+    const advance = Number(b.advance) || 0;
+    const due = Math.max(0, total - advance);
+
+    document.getElementById('printArea').innerHTML = `<div class="inv-box"><div class="inv-title"><h2 style="margin:0;">🎪 Shree Ram Tent House</h2><p style="margin:4px 0 0;">Booking Bill & Receipt</p></div><p><strong>Customer ka Naam:</strong> ${name}</p><p><strong>Mobile Number:</strong> ${phone}</p><p><strong>Tarikh:</strong> ${b.date || '-'}</p><table class="inv-table"><tr><th>Samaan ki Detail</th></tr><tr><td>${items.replace(/\n/g, '<br>')}</td></tr></table><table class="inv-table"><tr><th>Kul Bill</th><td>₹${total}</td></tr><tr><th>Advance Jama</th><td>₹${advance}</td></tr><tr><th>Baaki Lena (Due)</th><td><strong>₹${due}</strong></td></tr></table><p style="text-align:right; margin-top:30px;">Signature (Shree Ram Tent House)</p></div>`;
+    window.print();
+  }
+
+  function renderBookings() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const list = document.getElementById('bookingList');
+    list.innerHTML = '';
+    let totalKamai = 0, totalDue = 0;
+
+    bookings.forEach((b, index) => {
+      const name = b.name || b.custName || '';
+      const phone = b.phone || b.mobile || '';
+      const items = b.items || b.detail || '';
+      const total = Number(b.total) || 0;
+      const advance = Number(b.advance) || 0;
+      const due = Math.max(0, total - advance);
+      totalKamai += total;
+      totalDue += due;
+
+      if (name.toLowerCase().includes(q) || phone.includes(q)) {
+        const isPaid = due === 0;
+        list.innerHTML += `<div class="booking-item ${isPaid ? 'paid-card' : ''}"><div class="booking-header"><strong>${name}</strong>${isPaid ? '<span class="badge badge-paid">Paid</span>' : `<span class="badge badge-due">Baaki: ₹${due}</span>`}</div><div class="details">📅 Tarikh: ${b.date || '-'} | 📞 ${phone || '-'}<br>🎪 Samaan: ${items || '-'}<br>💰 Kul Bill: ₹${total} | Advance: ₹${advance}</div><div class="action-grid">${!isPaid ? `<button class="act-btn btn-pay" onclick="markPaid(${index})">✅ Baaki Jama Karein</button>` : ''}<button class="act-btn btn-wa" onclick="shareWhatsApp(${index})">💬 WhatsApp</button><button class="act-btn btn-pdf" onclick="printPDF(${index})">📄 PDF Bill</button><button class="act-btn btn-edit" onclick="editBooking(${index})">✏️ Edit</button><button class="act-btn btn-del" onclick="deleteBooking(${index})">🗑️ Delete</button></div></div>`;
+      }
+    });
+
+    document.getElementById('totalKamai').innerText = '₹' + totalKamai;
+    document.getElementById('totalDue').innerText = '₹' + totalDue;
+  }
+
+  function addStock() {
+    const name = document.getElementById('stockName').value.trim();
+    const qty = Number(document.getElementById('stockQty').value);
+    if (!name || !qty) return;
+    stocks.push({ name, qty });
+    localStorage.setItem('stocks', JSON.stringify(stocks));
+    document.getElementById('stockName').value = '';
+    document.getElementById('stockQty').value = '';
+    renderStocks();
+  }
+
+  function deleteStock(index) {
+    stocks.splice(index, 1);
+    localStorage.setItem('stocks', JSON.stringify(stocks));
+    renderStocks();
+  }
+
+  function renderStocks() {
+    const list = document.getElementById('stockList');
+    list.innerHTML = stocks.length ? '' : 'Koi samaan nahi juda hai';
+    stocks.forEach((s, index) => {
+      list.innerHTML += `<div class="stock-item"><span><strong>${s.name}</strong> — Kul: ${s.qty}</span><button class="act-btn btn-del" style="width:auto; padding:5px 10px;" onclick="deleteStock(${index})">Delete</button></div>`;
+    });
+  }
+
+  renderBookings();
+  renderStocks();
+</script>
+</body>
+</html>
+#f4f6f8; color: #222; padding-bottom: 70px; }
     header { background: #d9534f; color: #fff; padding: 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
     header h1 { margin: 0; font-size: 20px; }
     header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
