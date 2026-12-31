@@ -117,7 +117,8 @@ function shareWhatsApp(i){
   let b=bookings[i],n=b.name||b.custName||'',p=(b.phone||b.mobile||'').replace(/\D/g,''),it=b.items||b.detail||'-',t=Number(b.total)||0,a=Number(b.advance)||0,d=Math.max(0,t-a);
   if(p.length===10)p='91'+p;
   let msg=`*🎪 Shree Ram Tent House - Bill*\n\n*Customer:* ${n}\n*Tarikh:* ${b.date||'-'}\n*Samaan:* ${it}\n\n*Kul Bill:* ₹${t}\n*Advance:* ₹${a}\n*Baaki (Due):* ₹${d}\n\nDhanyawad! 🙏`;
-  window.open(p?`https://wa.me{p}?text=${encodeURIComponent(msg)}`:`https://wa.me{encodeURIComponent(msg)}`,'_blank');
+    window.open(p?`https://wa.me{p}?text=${encodeURIComponent(msg)}`:`https://wa.me{encodeURIComponent(msg)}`,'_blank');
+  
 }
 function printPDF(i){
   let b=bookings[i],n=b.name||b.custName||'',p=b.phone||b.mobile||'-',it=b.items||b.detail||'-',t=Number(b.total)||0,a=Number(b.advance)||0,d=Math.max(0,t-a);
