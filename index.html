@@ -3,230 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shree Ram Tent House</title>
+<meta name="theme-color" content="#b91c1c">
+<title>Shree Ram Tent House - Booking & Accounts</title>
 <style>
-  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
-  body { background: #f4f6f9; color: #333; padding-bottom: 70px; }
-  header { background: #d9534f; color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-  header h1 { font-size: 20px; }
-  header p { font-size: 12px; opacity: 0.9; }
-  
-  .nav { display: flex; position: fixed; bottom: 0; width: 100%; background: #fff; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); z-index: 100; }
-  .nav button { flex: 1; padding: 12px 5px; border: none; background: none; font-size: 13px; font-weight: bold; color: #666; cursor: pointer; }
-  .nav button.active { color: #d9534f; border-top: 3px solid #d9534f; background: #fff5f5; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, #b91c1c, #ea580c); color: white; padding: 18px 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+  .container { max-width: 700px; margin: 15px auto; padding: 0 12px; }
+  .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card h2 { margin: 0 0 12px; font-size: 17px; color: #b91c1c; border-bottom: 1px solid #fee2e2; padding-bottom: 6px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .sum-box { background: #fef2f2; padding: 10px 6px; border-radius: 8px; border: 1px solid #fecaca; }
+  .sum-box small { display: block; font-size: 11px; color: #6b7280; }
+  .sum-box strong { font-size: 15px; color: #111827; }
+  .form-group { margin-bottom: 10px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+  input, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+  input:focus, textarea:focus { outline: none; border-color: #ea580c; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .btn { border: none; padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-primary { background: #b91c1c; color: white; width: 100%; }
+  .btn-update { background: #2563eb; color: white; width: 100%; }
+  .btn-cancel { background: #6b7280; color: white; width: 100%; margin-top: 8px; }
+  .btn-wa { background: #16a34a; color: white; font-size: 12px; padding: 7px 10px; }
+  .btn-pdf { background: #4f46e5; color: white; font-size: 12px; padding: 7px 10px; }
+  .btn-edit { background: #d97706; color: white; font-size: 12px; padding: 7px 10px; }
+  .btn-del { background: #dc2626; color: white; font-size: 12px; padding: 7px 10px; }
+  .btn-backup { background: #0f766e; color: white; font-size: 13px; padding: 9px 12px; width: 100%; }
+  .booking-item { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fff; }
+  .booking-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .booking-header h3 { margin: 0; font-size: 16px; color: #111827; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+  .badge-due { background: #fee2e2; color: #b91c1c; }
+  .badge-paid { background: #dcfce7; color: #15803d; }
+  .booking-details { font-size: 13px; color: #4b5563; line-height: 1.5; margin-bottom: 8px; }
+  .amounts { background: #f9fafb; padding: 8px; border-radius: 6px; font-size: 13px; display: flex; justify-content: space-between; margin-bottom: 10px; border: 1px solid #f3f4f6; }
+  .action-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .search-box { margin-bottom: 12px; }
 
-  .container { padding: 15px; max-width: 600px; margin: auto; }
-  .section { display: none; }
-  .section.active { display: block; }
-
-  .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); margin-bottom: 15px; }
-  .card h3 { margin-bottom: 12px; color: #d9534f; font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-
-  input, select, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
-  .btn { width: 100%; padding: 12px; background: #d9534f; color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .btn:active { background: #c9302c; }
-  .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 4px; }
-  .btn-green { background: #28a745; }
-  .btn-del { background: #dc3545; margin-left: 5px; }
-
-  .summary-box { display: flex; gap: 10px; margin-bottom: 15px; }
-  .sum-card { flex: 1; background: white; padding: 12px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
-  .sum-card span { display: block; font-size: 12px; color: #666; }
-  .sum-card strong { font-size: 18px; color: #28a745; }
-  .sum-card.due strong { color: #d9534f; }
-
-  .list-item { background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #d9534f; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .list-item h4 { font-size: 16px; margin-bottom: 4px; }
-  .list-item p { font-size: 13px; color: #555; margin-bottom: 3px; }
-  .badge { display: inline-block; padding: 3px 8px; font-size: 11px; border-radius: 12px; color: white; background: #28a745; }
-  .badge.pending { background: #f0ad4e; }
-  .actions { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+  /* PDF / Print Invoice Styling */
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { display: block; position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: white; }
+    .invoice-box { border: 2px solid #b91c1c; padding: 20px; border-radius: 8px; }
+    .inv-head { text-align: center; border-bottom: 2px solid #b91c1c; padding-bottom: 10px; margin-bottom: 15px; }
+    .inv-head h1 { margin: 0; color: #b91c1c; font-size: 26px; }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    .inv-table th, .inv-table td { border: 1px solid #d1d5db; padding: 10px; text-align: left; font-size: 14px; }
+    .inv-table th { background: #fef2f2; }
+    .inv-total { text-align: right; font-size: 16px; line-height: 1.7; margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>🎪 Shree Ram Tent House</h1>
-  <p>Booking, Stock & Hisab Management</p>
+  <p>बुकिंग, सामान लिस्ट और हिसाब-किताब ऐप</p>
 </header>
 
 <div class="container">
-  <!-- BOOKING SECTION -->
-  <div id="bookings" class="section active">
-    <div class="summary-box">
-      <div class="sum-card">
-        <span>Kul Kamai (Total)</span>
-        <strong id="totalAmount">₹0</strong>
+  <!-- कुल हिसाब -->
+  <div class="card">
+    <div class="summary-grid">
+      <div class="sum-box"><small>कुल बुकिंग</small><strong id="sumTotal">₹0</strong></div>
+      <div class="sum-box"><small>कुल जमा (Advance)</small><strong id="sumAdv" style="color:#15803d;">₹0</strong></div>
+      <div class="sum-box"><small>कुल बाकी (Due)</small><strong id="sumDue" style="color:#b91c1c;">₹0</strong></div>
+    </div>
+  </div>
+
+  <!-- बुकिंग फॉर्म -->
+  <div class="card">
+    <h2 id="formTitle">➕ नई बुकिंग / बिल बनाएं</h2>
+    <input type="hidden" id="editId">
+    <div class="row">
+      <div class="form-group">
+        <label>ग्राहक का नाम *</label>
+        <input type="text" id="custName" placeholder="उदा. राजेश शर्मा">
       </div>
-      <div class="sum-card due">
-        <span>Baaki Lena (Due)</span>
-        <strong id="totalDue">₹0</strong>
+      <div class="form-group">
+        <label>मोबाइल नंबर *</label>
+        <input type="tel" id="custPhone" placeholder="10 अंकों का नंबर">
       </div>
     </div>
-
-    <div class="card">
-      <h3>➕ Nayi Booking Likhein</h3>
-      <input type="text" id="custName" placeholder="Customer ka Naam">
-      <input type="tel" id="custPhone" placeholder="Mobile Number">
-      <input type="date" id="eventDate">
-      <textarea id="itemsList" rows="2" placeholder="Samaan ki detail (jaise: 100 Kursi, 1 Tent, Lighting)"></textarea>
-      <input type="number" id="billTotal" placeholder="Kul Bill (₹)">
-      <input type="number" id="billAdvance" placeholder="Advance Jama (₹)">
-      <button class="btn" onclick="addBooking()">Booking Save Karein</button>
+    <div class="row">
+      <div class="form-group">
+        <label>कार्यक्रम की तारीख *</label>
+        <input type="date" id="eventDate">
+      </div>
+      <div class="form-group">
+        <label>पता / स्थान</label>
+        <input type="text" id="custAddress" placeholder="गांव / शहर का नाम">
+      </div>
     </div>
+    <div class="form-group">
+      <label>सामान की लिस्ट (Tent, Light, DJ, Halwai आदि)</label>
+      <textarea id="itemsList" rows="3" placeholder="उदा. 2 पंडाल, 100 कुर्सी, 20 गद्दे, 1 डीजे सेट..."></textarea>
+    </div>
+    <div class="row-3">
+      <div class="form-group">
+        <label>कुल बिल (₹) *</label>
+        <input type="number" id="totalAmt" placeholder="0" oninput="calcDue()">
+      </div>
+      <div class="form-group">
+        <label>जमा / एडवांस (₹)</label>
+        <input type="number" id="advAmt" placeholder="0" oninput="calcDue()">
+      </div>
+      <div class="form-group">
+        <label>बाकी राशि (₹)</label>
+        <input type="number" id="dueAmt" placeholder="0" readonly style="background:#f3f4f6; font-weight:bold;">
+      </div>
+    </div>
+    <button id="saveBtn" class="btn btn-primary" onclick="saveBooking()">💾 बुकिंग सेव करें</button>
+    <button id="cancelEditBtn" class="btn btn-cancel" style="display:none;" onclick="resetForm()">❌ एडिट रद्द करें</button>
+  </div>
 
-    <h3 style="margin-bottom: 10px; font-size: 16px;">📋 Sabhi Bookings</h3>
+  <!-- बुकिंग लिस्ट -->
+  <div class="card">
+    <h2>📋 बुकिंग और बिल लिस्ट</h2>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 नाम, मोबाइल नंबर या तारीख से खोजें..." onkeyup="renderBookings()">
+    </div>
     <div id="bookingList"></div>
   </div>
 
-  <!-- STOCK / SAMAAN SECTION -->
-  <div id="stock" class="section">
-    <div class="card">
-      <h3>📦 Godam ka Samaan Jodein</h3>
-      <input type="text" id="itemName" placeholder="Samaan ka naam (jaise: Plastic Kursi)">
-      <input type="number" id="itemQty" placeholder="Kul Quantity (Ginti)">
-      <input type="number" id="itemRate" placeholder="Kiraya prati piece (₹)">
-      <button class="btn" onclick="addStock()">Stock mein Jodein</button>
+  <!-- बैकअप और रिस्टोर -->
+  <div class="card">
+    <h2>⚙️ डेटा बैकअप और रिस्टोर</h2>
+    <div class="row">
+      <button class="btn btn-backup" onclick="downloadBackup()">⬇️ बैकअप डाउनलोड करें</button>
+      <label class="btn btn-backup" style="background:#374151; margin:0; cursor:pointer;">
+        ⬆️ बैकअप रिस्टोर करें
+        <input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)">
+      </label>
     </div>
-
-    <h3 style="margin-bottom: 10px; font-size: 16px;">🏪 Available Samaan List</h3>
-    <div id="stockList"></div>
   </div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-<div class="nav">
-  <button class="active" onclick="showTab('bookings', this)">📅 Bookings & Hisab</button>
-  <button onclick="showTab('stock', this)">📦 Samaan (Stock)</button>
-</div>
+<!-- PDF प्रिंट के लिए छिपा हुआ बिल फॉर्मेट -->
+<div id="printArea"></div>
 
 <script>
-  let bookings = JSON.parse(localStorage.getItem('sr_bookings')) || [];
-  let stocks = JSON.parse(localStorage.getItem('sr_stocks')) || [
-    { id: 1, name: 'Plastic Kursi (Chair)', qty: 200, rate: 10 },
-    { id: 2, name: 'Round Table', qty: 25, rate: 100 },
-    { id: 3, name: 'LED Par Light', qty: 30, rate: 150 }
-  ];
+  let bookings = JSON.parse(localStorage.getItem('srth_bookings')) || [];
 
-  function showTab(tabId, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
+  function calcDue() {
+    const total = parseFloat(document.getElementById('totalAmt').value) || 0;
+    const adv = parseFloat(document.getElementById('advAmt').value) || 0;
+    document.getElementById('dueAmt').value = total - adv;
   }
 
-  function addBooking() {
+  function saveBooking() {
+    const editId = document.getElementById('editId').value;
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
     const date = document.getElementById('eventDate').value;
+    const address = document.getElementById('custAddress').value.trim();
     const items = document.getElementById('itemsList').value.trim();
-    const total = Number(document.getElementById('billTotal').value) || 0;
-    const advance = Number(document.getElementById('billAdvance').value) || 0;
+    const total = parseFloat(document.getElementById('totalAmt').value) || 0;
+    const adv = parseFloat(document.getElementById('advAmt').value) || 0;
+    const due = total - adv;
 
-    if (!name || !date) {
-      alert('Kripya Customer ka naam aur Event ki tarikh zaroor bharein!');
+    if (!name || !date || total <= 0) {
+      alert('कृपया ग्राहक का नाम, तारीख और कुल बिल राशि ज़रूर भरें!');
       return;
     }
 
-    bookings.unshift({ id: Date.now(), name, phone, date, items, total, advance });
-    localStorage.setItem('sr_bookings', JSON.stringify(bookings));
-    
-    document.getElementById('custName').value = '';
-    document.getElementById('custPhone').value = '';
-    document.getElementById('eventDate').value = '';
-    document.getElementById('itemsList').value = '';
-    document.getElementById('billTotal').value = '';
-    document.getElementById('billAdvance').value = '';
-    
+    if (editId) {
+      const index = bookings.findIndex(b => b.id == editId);
+      if (index !== -1) {
+        bookings[index] = { id: Number(editId), name, phone, date, address, items, total, adv, due };
+      }
+      alert('बिल सफलतापूर्वक अपडेट हो गया!');
+    } else {
+      const newBooking = {
+        id: Date.now(),
+        name, phone, date, address, items, total, adv, due
+      };
+      bookings.unshift(newBooking);
+      alert('नई बुकिंग सेव हो गई!');
+    }
+
+    localStorage.setItem('srth_bookings', JSON.stringify(bookings));
+    resetForm();
     renderBookings();
   }
 
-  function clearDue(id) {
-    bookings = bookings.map(b => b.id === id ? { ...b, advance: b.total } : b);
-    localStorage.setItem('sr_bookings', JSON.stringify(bookings));
-    renderBookings();
-  }
+  function editBooking(id) {
+    const b = bookings.find(item => item.id === id);
+    if (!b) return;
 
-  function deleteBooking(id) {
-    if(confirm('Kya aap is booking ko hatana chahte hain?')) {
-      bookings = bookings.filter(b => b.id !== id);
-      localStorage.setItem('sr_bookings', JSON.stringify(bookings));
-      renderBookings();
-    }
-  }
+    document.getElementById('editId').value = b.id;
+    document.getElementById('custName').value = b.name;
+    document.getElementById('custPhone').value = b.phone;
+    document.getElementById('eventDate').value = b.date;
+    document.getElementById('custAddress').value = b.address;
+    document.getElementById('itemsList').value = b.items;
+    document.getElementById('totalAmt').value = b.total;
+    document.getElementById('advAmt').value = b.adv;
+    document.getElementById('dueAmt').value = b.due;
 
-  function renderBookings() {
-    const list = document.getElementById('bookingList');
-    list.innerHTML = '';
-    let sumTotal = 0, sumDue = 0;
-
-    bookings.forEach(b => {
-      const due = b.total - b.advance;
-      sumTotal += b.total;
-      sumDue += due;
-
-      list.innerHTML += `
-        <div class="list-item">
-          <h4>${b.name} <span class="badge ${due > 0 ? 'pending' : ''}">${due > 0 ? 'Baaki: ₹' + due : 'Paid'}</span></h4>
-          <p>📅 Tarikh: <b>${b.date}</b> | 📞 ${b.phone || 'N/A'}</p>
-          <p>🎪 Samaan: ${b.items || '-'}</p>
-          <p>💰 Kul Bill: ₹${b.total} | Advance: ₹${b.advance}</p>
-          <div class="actions">
-            ${due > 0 ? `<button class="btn btn-sm btn-green" onclick="clearDue(${b.id})">✅ Baaki Jama Karein</button>` : '<span></span>'}
-            <button class="btn btn-sm btn-del" onclick="deleteBooking(${b.id})">🗑️ Delete</button>
-          </div>
-        </div>
-      `;
-    });
-
-    document.getElementById('totalAmount').innerText = '₹' + sumTotal;
-    document.getElementById('totalDue').innerText = '₹' + sumDue;
-  }
-
-  function addStock() {
-    const name = document.getElementById('itemName').value.trim();
-    const qty = Number(document.getElementById('itemQty').value) || 0;
-    const rate = Number(document.getElementById('itemRate').value) || 0;
-
-    if (!name || qty <= 0) {
-      alert('Samaan ka naam aur sahi ginti likhein!');
-      return;
-    }
-
-    stocks.push({ id: Date.now(), name, qty, rate });
-    localStorage.setItem('sr_stocks', JSON.stringify(stocks));
-
-    document.getElementById('itemName').value = '';
-    document.getElementById('itemQty').value = '';
-    document.getElementById('itemRate').value = '';
-    renderStocks();
-  }
-
-  function deleteStock(id) {
-    stocks = stocks.filter(s => s.id !== id);
-    localStorage.setItem('sr_stocks', JSON.stringify(stocks));
-    renderStocks();
-  }
-
-  function renderStocks() {
-    const list = document.getElementById('stockList');
-    list.innerHTML = '';
-    stocks.forEach(s => {
-      list.innerHTML += `
-        <div class="list-item" style="border-left-color: #28a745; display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <h4>${s.name}</h4>
-            <p>Ginti: <b>${s.qty}</b> | Rate: <b>₹${s.rate}/piece</b></p>
-          </div>
-          <button class="btn btn-sm btn-del" onclick="deleteStock(${s.id})">🗑️</button>
-        </div>
-      `;
-    });
-  }
-
-  renderBookings();
-  renderStocks();
-</script>
-
-</body>
-</html>
