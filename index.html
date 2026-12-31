@@ -130,3 +130,16 @@ function renderBookings(){
     let n=b.name||b.custName||'',p=b.phone||b.mobile||'',it=b.items||b.detail||'',t=Number(b.total)||0,a=Number(b.advance)||0,d=Math.max(0,t-a);tk+=t;td+=d;
     if(n.toLowerCase().includes(q)||p.includes(q)){
       let paid=d===0;
+
+            list.innerHTML+=`<div class="booking-item ${paid?'paid-card':''}"><div class="booking-header"><strong>${n}</strong>${paid?'<span class="badge badge-paid">Paid</span>':`<span class="badge badge-due">Baaki: ₹${d}</span>`}</div><div class="details">📅 ${b.date||'-'} | 📞 ${p||'-'}<br>🎪 ${it||'-'}<br>💰 Kul: ₹${t} | Advance: ₹${a}</div><div class="action-grid">${!paid?`<button class="act-btn btn-pay" onclick="markPaid(${i})">✅ Baaki Jama Karein</button>`:''}<button class="act-btn btn-wa" onclick="shareWhatsApp(${i})">💬 WhatsApp</button><button class="act-btn btn-pdf" onclick="printPDF(${i})">📄 PDF Bill</button><button class="act-btn btn-edit" onclick="editBooking(${i})">✏️ Edit</button><button class="act-btn btn-del" onclick="deleteBooking(${i})">🗑️ Delete</button></div></div>`;
+    }
+  });
+  document.getElementById('totalKamai').innerText='₹'+tk;document.getElementById('totalDue').innerText='₹'+td;
+}
+function addStock(){let n=document.getElementById('stockName').value.trim(),q=Number(document.getElementById('stockQty').value);if(!n||!q)return;stocks.push({name:n,qty:q});localStorage.setItem('stocks',JSON.stringify(stocks));document.getElementById('stockName').value='';document.getElementById('stockQty').value='';renderStocks();}
+function deleteStock(i){stocks.splice(i,1);localStorage.setItem('stocks',JSON.stringify(stocks));renderStocks();}
+function renderStocks(){let l=document.getElementById('stockList');l.innerHTML=stocks.length?'':'<p style="color:#777;text-align:center">Koi samaan nahi hai</p>';stocks.forEach((s,i)=>{l.innerHTML+=`<div class="stock-item"><span><b>${s.name}</b> — ${s.qty}</span><button class="act-btn btn-del" style="width:auto;padding:5px 10px" onclick="deleteStock(${i})">Delete</button></div>`;});}
+renderBookings();renderStocks();
+</script>
+</body>
+</html>
