@@ -170,3 +170,100 @@
         if (shopInfo.address) msg += '📍 Pata: ' + shopInfo.address + '\n';
         if (shopInfo.phone) msg += '📞 Sampark: ' + shopInfo.phone + '\n';
         msg += '------------------------\n';
+                msg += '*Customer:* ' + b.name + '\n';
+        if (b.date) msg += '*Tarikh:* ' + b.date + '\n';
+        msg += '*Samaan:* ' + (b.items || '-') + '\n';
+        msg += '------------------------\n';
+        msg += '*Kul Bill:* ₹' + b.total + '\n';
+        msg += '*Advance Jama:* ₹' + b.advance + '\n';
+        msg += '*Baaki Rashi:* ₹' + baaki + '\n';
+        msg += '------------------------\nDhanyavaad! 🙏';
+        let cleanPhone = (b.phone || '').replace(/\D/g, '');
+        if (cleanPhone.length === 10) cleanPhone = '91' + cleanPhone;
+        const waUrl = cleanPhone ? 'https://wa.me' + cleanPhone + '?text=' + encodeURIComponent(msg) : 'https://wa.me' + encodeURIComponent(msg);
+        
+        window.open(waUrl, '_blank');
+    }
+
+    function downloadPDF(id) {
+        const b = bookings.find(item => item.id === id);
+        if (!b) return;
+        const baaki = b.total - b.advance;
+        let html = '<div style="border:2px solid #000; padding:20px; font-family:Arial,sans-serif; max-width:600px; margin:auto;">';
+        html += '<div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:15px;">';
+        html += '<h1 style="margin:0; color:#d32f2f;">🎪 ' + shopInfo.name + '</h1>';
+        if (shopInfo.address) html += '<p style="margin:5px 0;">📍 ' + shopInfo.address + '</p>';
+        if (shopInfo.phone) html += '<p style="margin:0; font-weight:bold;">📞 Mobile: ' + shopInfo.phone + '</p>';
+        html += '</div>';
+        html += '<p><b>Customer Name:</b> ' + b.name + ' &nbsp;|&nbsp; <b>Date:</b> ' + (b.date || '-') + '</p>';
+        html += '<p><b>Mobile:</b> ' + (b.phone || '-') + ' &nbsp;|&nbsp; <b>Bill No:</b> #' + String(b.id).slice(-4) + '</p>';
+        html += '<table style="width:100%; border-collapse:collapse; margin-top:15px; margin-bottom:20px;">';
+        html += '<tr style="background:#f0f0f0;"><th style="border:1px solid #000; padding:10px; text-align:left;">Samaan / Booking Detail</th><th style="border:1px solid #000; padding:10px; text-align:right;">Amount (₹)</th></tr>';
+        html += '<tr><td style="border:1px solid #000; padding:12px; height:70px; vertical-align:top;">' + (b.items || 'Tent & Decoration Booking') + '</td><td style="border:1px solid #000; padding:12px; text-align:right; vertical-align:top;">₹' + b.total + '</td></tr>';
+        html += '<tr><td style="border:1px solid #000; padding:8px; text-align:right;"><b>Kul Bill (Total)</b></td><td style="border:1px solid #000; padding:8px; text-align:right;"><b>₹' + b.total + '</b></td></tr>';
+        html += '<tr><td style="border:1px solid #000; padding:8px; text-align:right;">Advance Jama</td><td style="border:1px solid #000; padding:8px; text-align:right;">₹' + b.advance + '</td></tr>';
+        html += '<tr style="background:#fff3e0;"><td style="border:1px solid #000; padding:8px; text-align:right;"><b>Baaki Rashi (Balance)</b></td><td style="border:1px solid #000; padding:8px; text-align:right;"><b>₹' + baaki + '</b></td></tr>';
+        html += '</table>';
+        html += '<div style="display:flex; justify-content:space-between; margin-top:40px; font-size:14px;"><div>Customer Signature</div><div><b>For ' + shopInfo.name + '</b></div></div>';
+        html += '</div>';
+        document.getElementById('printBillArea').innerHTML = html;
+        window.print();
+    }
+
+    function renderBookings() {
+        const list = document.getElementById('bookingsList');
+        const q = document.getElementById('searchBox').value.toLowerCase();
+        list.innerHTML = '';
+        bookings.filter(b => b.name.toLowerCase().includes(q) || (b.phone && b.phone.includes(q))).forEach(b => {
+            const baaki = b.total - b.advance;
+            const badge = baaki > 0 ? '<span class="badge-baaki">Baaki: ₹' + baaki + '</span>' : '<span class="badge-paid">Full Paid ✅</span>';
+            const baakiBtn = baaki > 0 ? '<button class="btn-success" onclick="clearBaaki(' + b.id + ')">✔️ Baaki Jama</button>' : '<button style="background:#eee; color:#555;" disabled>✔️ Jama Ho Gaya</button>';
+            list.innerHTML += '<div class="booking-item">' +
+                '<div class="booking-header"><span class="customer-name">' + b.name + '</span>' + badge + '</div>' +
+                '<div style="font-size:14px; color:#555; line-height:1.6;">' +
+                '📅 Tarikh: ' + (b.date || '-') + ' | 📞 ' + (b.phone || '-') + '<br>' +
+                '🎪 Samaan: ' + (b.items || '-') + '<br>' +
+                '💰 <b>Kul Bill: ₹' + b.total + '</b> | Advance: ₹' + b.advance + '</div>' +
+                '<div class="action-grid">' +
+                '<button class="btn-wa" onclick="sendWhatsApp(' + b.id + ')">📲 WhatsApp Bill</button>' +
+                '<button class="btn-pdf" onclick="downloadPDF(' + b.id + ')">📄 PDF / Print Bill</button>' +
+                baakiBtn +
+                '<button class="btn-danger" onclick="deleteBooking(' + b.id + ')">🗑️ Delete</button>' +
+                '</div></div>';
+        });
+    }
+
+    function addStock() {
+        const name = document.getElementById('stockName').value.trim();
+        const qty = document.getElementById('stockQty').value;
+        if (!name || !qty) return alert('Samaan ka naam aur sankhya dalein!');
+        stocks.push({ id: Date.now(), name, qty });
+        localStorage.setItem('srth_stocks', JSON.stringify(stocks));
+        document.getElementById('stockName').value = '';
+        document.getElementById('stockQty').value = '';
+        renderStocks();
+    }
+
+    function deleteStock(id) {
+        stocks = stocks.filter(s => s.id !== id);
+        localStorage.setItem('srth_stocks', JSON.stringify(stocks));
+        renderStocks();
+    }
+
+    function renderStocks() {
+        const list = document.getElementById('stockList');
+        list.innerHTML = '';
+        stocks.forEach(s => {
+            list.innerHTML += '<div class="card" style="display:flex; justify-content:space-between; align-items:center;">' +
+                '<div><b>' + s.name + '</b><br><span style="color:#2e7d32;">Kul Stock: ' + s.qty + '</span></div>' +
+                '<button class="btn-danger" style="width:auto; padding:6px 12px;" onclick="deleteStock(' + s.id + ')">Delete</button>' +
+                '</div>';
+        });
+    }
+
+    loadShopInfo();
+    renderBookings();
+    renderStocks();
+</script>
+</body>
+</html>
